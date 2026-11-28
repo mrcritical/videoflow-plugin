@@ -1,4 +1,4 @@
-# Extracting 3 files from /Users/philipjarrell/Code/videoflow-plugin
+# Extracting 4 files from /Users/philipjarrell/Code/videoflow-plugin
 Traceback (most recent call last):
   File "/Users/philipjarrell/.base-gbl/scripts/ast/extractor.py", line 7711, in _check_tree_sitter_version
     from tree_sitter import LANGUAGE_VERSION
