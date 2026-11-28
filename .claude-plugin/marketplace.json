@@ -1,0 +1,5 @@
+{
+  "name": "videoflow",
+  "owner": { "name": "VideoFlow" },
+  "plugins": [{ "name": "videoflow", "source": "./plugin/videoflow", "description": "Create and edit your VideoFlow questions." }]
+}

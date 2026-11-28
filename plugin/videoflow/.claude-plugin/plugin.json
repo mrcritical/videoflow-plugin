@@ -1,0 +1,9 @@
+{
+  "name": "videoflow",
+  "description": "Write, film and preview branching video questions with their owner.",
+  "author": { "name": "VideoFlow" },
+  "version": "0.1.0",
+  "mcpServers": {
+    "videoflow": { "type": "http", "url": "https://api.videoflow.run/mcp" }
+  }
+}
