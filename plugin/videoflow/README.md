@@ -24,3 +24,12 @@ tool, then ask Claude again.
 After you confirm your notification inbox, go back to Claude and say so.
 After you upload a recording, go back to Claude and say it's uploaded.
 Claude adds the video to the flow and tells you what's next.
+
+## What the plugin holds
+
+The VideoFlow server tells any AI chat how to plan, film and preview a flow,
+and where you left off. The plugin adds a short skill on top:
+`skills/videoflow/SKILL.md`, which keeps the walkthrough to one step at a
+time and covers the Claude Code sign-in and reconnect steps. The skill uses
+the open Agent Skills format (front matter with `name` and `description`,
+then markdown), so other AI chats that load skills can use the same file.
