@@ -1,6 +1,6 @@
 ---
 name: videoflow
-description: Use when an owner asks to set up VideoFlow, make or edit a flow, continue filming a specific site/flow, review captions, or preview a visitor path.
+description: Use when an owner asks to set up VideoFlow, make or edit a flow, continue filming a specific site/flow, review captions, preview a visitor path, set up or edit a cancel flow for a Cancel button, check a cancel install, or ask why customers cancel.
 ---
 
 # Walk an owner through VideoFlow
@@ -35,6 +35,15 @@ In **one** `create_site` call, pass the full public HTTPS page URL as `setup_url
 ## Edit a flow
 
 Open the site/flow the owner names. Read both the live JSON and the current draft. Show what would go live, which other draft edits would stay pending, any clip to retake, and the visitor path to try. To change one existing choice label, use `publish_flow` with `choice_label`; if the stored labels differ or the target is gone, explain the conflict and wait.
+
+## Cancel flows
+
+A cancel flow runs when a customer clicks Cancel in the owner's own app. The server carries its playbook where each step happens: the pattern and the coupon rule in `save_draft`'s flow rules, signing in `create_signing_secret`, the install in `get_embed_snippet`'s answer and its `check`, and the results in `get_cancel_stats`. Walk the owner through them one action per turn:
+
+- Plan the reasons, clips and offers in words before any JSON, as for any flow.
+- Install it on their Cancel button in their app's own code, never with Play on a page, and don't call it done until `check` passes.
+- Offer signing only when they want the Stripe check. The secret stays on its one-time page: never ask for it or open the files that hold it.
+- When they ask why customers cancel, read `get_cancel_stats` and answer in plain words with a few customers' quotes.
 
 ## Recover from a conflict
 
